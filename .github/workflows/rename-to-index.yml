@@ -1,0 +1,23 @@
+name: Rename file to index.html
+on:
+  push:
+    paths:
+      - .github/workflows/rename-to-index.yml
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename HTML file to index.html
+        run: |
+          if [ -f ce-ce-ni-de-xing-yun-shu-zi.html ]; then
+            git mv ce-ce-ni-de-xing-yun-shu-zi.html index.html
+            git config user.name "avilamichelle725"
+            git config user.email "avilamichelle725@users.noreply.github.com"
+            git commit -m "Rename ce-ce-ni-de-xing-yun-shu-zi.html to index.html"
+            git push
+          else
+            echo "Source file not found, nothing to do."
+          fi
