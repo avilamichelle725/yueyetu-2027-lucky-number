@@ -1,0 +1,23 @@
+name: Rename to index
+
+on:
+  push:
+    paths:
+      - '.github/workflows/rename-to-index.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html with compressed version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm index.html
+          git mv ce-ce-ni-de-xing-yun-shu-zi.html index.html
+          git commit -m "Replace index.html with compressed version"
+          git push
